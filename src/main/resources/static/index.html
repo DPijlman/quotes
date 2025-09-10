@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quote Generator</title>
+</head>
+<body>
+  <h1>Random Quote Generator</h1>
+  <p id="quote">Klik hier voor een quote van Johan Cruijff!</p>
+  <button onclick="getQuote()">BUTTON</button>
+
+  <script>
+    async function getQuote() {
+      const response = await fetch("/quote");
+      const data = await response.json();
+      document.getElementById("quote").textContent = data.quote;
+    }
+  </script>
+</body>
+</html>
