@@ -3,6 +3,8 @@ package com.example.quotes;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @RestController
@@ -26,6 +28,14 @@ public class QuotesController {
     @GetMapping("/quote")
     public Map<String, String> getQuote() {
         String quote = quotes.get(random.nextInt(quotes.size()));
-        return Collections.singletonMap("quote", quote);
+
+        LocalDateTime now = LocalDateTime.now();
+        String formattedDateTime = now.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+
+        Map<String, String> response = new HashMap<>();
+        response.put("quote", quote);
+        response.put("datetime", formattedDateTime);
+
+        return response;
     }
 }

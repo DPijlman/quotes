@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Quote Generator</title>
+  <title>Cruijff Quotes</title>
 </head>
 <body>
-  <h1>Random Quote Generator</h1>
-  <p id="quote">Klik hier voor een quote van Johan Cruijff!</p>
-  <button onclick="getQuote()">BUTTON</button>
+  <h1>Cruijff Quotes</h1>
+  <p id="quote"></p>
+  <p id="datetime"></p>
+  <button onclick="getQuote()">KLIK HIER</button>
 
   <script>
     async function getQuote() {
       const response = await fetch("/quote");
       const data = await response.json();
       document.getElementById("quote").textContent = data.quote;
+      document.getElementById("datetime").textContent = "Het is nu: " + data.datetime;
     }
   </script>
 </body>
